@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WA ELETRÔNICOS - App</title>
+    <!-- Ícones FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-principal: #0b0c10;
+            --bg-card: #1f2833;
+            --neon-azul: #66fcf1;
+            --neon-escuro: #45a29e;
+            --texto-claro: #c5c6c7;
+            --branco: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-principal);
+            color: var(--texto-claro);
+            padding-bottom: 70px; /* Espaço para o menu inferior */
+        }
+
+        /* --- HEADER --- */
+        header {
+            background-color: var(--bg-card);
+            padding: 15px;
+            text-align: center;
+            border-bottom: 2px solid var(--neon-azul);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            color: var(--branco);
+            font-size: 1.4rem;
+            letter-spacing: 2px;
+        }
+
+        header h1 span {
+            color: var(--neon-azul);
+        }
+
+        /* --- BANNER --- */
+        .banner {
+            background: linear-gradient(135deg, #1f2833 0%, #0b0c10 100%);
+            margin: 15px;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid var(--neon-azul);
+            text-align: center;
+        }
+
+        .banner h2 {
+            color: var(--branco);
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .banner p {
+            color: var(--neon-azul);
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        /* --- SEÇÃO DE MANUTENÇÃO --- */
+        .manutencao-rapida {
+            background-color: var(--bg-card);
+            margin: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .manutencao-rapida h3 {
+            color: var(--branco);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .btn-orcamento {
+            display: inline-block;
+            background-color: var(--neon-azul);
+            color: var(--bg-principal);
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            margin-top: 5px;
+        }
+
+        .btn-orcamento:hover {
+            background-color: var(--neon-escuro);
+            box-shadow: 0 0 10px var(--neon-azul);
+        }
+
+        /* --- PRODUTOS --- */
+        .titulo-secao {
+            padding: 0 15px;
+            color: var(--branco);
+            font-size: 1.1rem;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .grid-produtos {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            padding: 15px;
+        }
+
+        .card-produto {
+            background-color: var(--bg-card);
+            border-radius: 8px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .img-produto {
+            width: 100%;
+            height: 120px;
+            background-color: #0b0c10;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--neon-escuro);
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .nome-produto {
+            color: var(--branco);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            min-height: 36px;
+        }
+
+        .preco-produto {
+            color: var(--neon-azul);
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .btn-comprar {
+            background-color: transparent;
+            border: 1px solid var(--neon-azul);
+            color: var(--neon-azul);
+            padding: 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .btn-comprar:hover {
+            background-color: var(--neon-azul);
+            color: var(--bg-principal);
+        }
+
+        /* --- BARRA DE NAVEGAÇÃO INFERIOR (ESTILO APP) --- */
+        .nav-inferior {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--bg-card);
+            height: 60px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid #2d3748;
+            z-index: 1000;
+        }
+
+        .nav-item {
+            color: var(--texto-claro);
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.75rem;
+            gap: 4px;
+        }
+
+        .nav-item.ativo {
+            color: var(--neon-azul);
+        }
+
+        .nav-item i {
+            font-size: 1.2rem;
+        }
+
+        /* Contador do carrinho */
+        .badge-carrinho {
+            position: relative;
+        }
+        .badge-carrinho::after {
+            content: '0';
+            position: absolute;
+            top: -5px;
+            right: -10px;
+            background-color: red;
+            color: white;
+            font-size: 0.65rem;
+            padding: 2px 5px;
+            border-radius: 50%;
+            display: id;
+            id: cart-count;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header do App -->
+    <header>
+        <h1>WA <span>ELETRÔNICOS</span></h1>
+    </header>
+
+    <!-- Banner de Destaque -->
+    <div class="banner">
+        <h2>Até 50% de Desconto</h2>
+        <p>Aproveite as ofertas direto pelo App!</p>
+    </div>
+
+    <!-- Atalho Assistência Técnica -->
+    <div class="manutencao-rapida">
+        <h3>Precisando de Conserto no Celular?</h3>
+        <p style="font-size: 0.85rem; margin-bottom: 10px;">Troca de tela, bateria e conectores com rapidez.</p>
+        <a href="https://wa.me/5511959172098?text=Olá,%20gostaria%20de%20um%20orçamento%20para%20manutenção%20de%20celular." class="btn-orcamento" target="_blank">
+            <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+        </a>
+    </div>
+
+    <!-- Vitrine de Produtos -->
+    <div class="titulo-secao">
+        <i class="fas fa-bolt" style="color: var(--neon-azul);"></i>
+        <h2>Acessórios e Componentes</h2>
+    </div>
+
+    <div class="grid-produtos">
+        <!-- Produto 1 -->
+        <div class="card-produto">
+            <div class="img-produto">
+                <i class="fas fa-mobile-alt"></i>
+            </div>
+            <div class="nome-produto">Pelicula de Vidro 3D Premium</div>
+            <div class="preco-produto">R$ 19,90</div>
+            <button class="btn-comprar" onclick="adicionarAoCarrinho()">Adicionar</button>
+        </div>
+
+        <!-- Produto 2 -->
+        <div class="card-produto">
+            <div class="img-produto">
+                <i class="fas fa-charging-station"></i>
+            </div>
+            <div class="nome-produto">Carregador Rápido Tipo-C 20W</div>
+            <div class="preco-produto">R$ 49,90</div>
+            <button class="btn-comprar" onclick="adicionarAoCarrinho()">Adicionar</button>
+        </div>
+
+        <!-- Produto 3 -->
+        <div class="card-produto">
+            <div class="img-produto">
+                <i class="fas fa-headphones-alt"></i>
+            </div>
+            <div class="nome-produto">Fone de Ouvido Bluetooth Pro</div>
+            <div class="preco-produto">R$ 89,90</div>
+            <button class="btn-comprar" onclick="adicionarAoCarrinho()">Adicionar</button>
+        </div>
+
+        <!-- Produto 4 -->
+        <div class="card-produto">
+            <div class="img-produto">
+                <i class="fas fa-usb"></i>
+            </div>
+            <div class="nome-produto">Cabo Altamente Resistente 1m</div>
+            <div class="preco-produto">R$ 15,00</div>
+            <button class="btn-comprar" onclick="adicionarAoCarrinho()">Adicionar</button>
+        </div>
+    </div>
+
+    <!-- Menu de Navegação Inferior (Fixo igual App) -->
+    nav class="nav-inferior">
+        <a href="#" class="nav-item ativo">
+            <i class="fas fa-home"></i>
+            Início
+        </a>
+        <a href="https://wa.me/5511959172098" target="_blank" class="nav-item">
+            <i class="fab fa-whatsapp"></i>
+            Suporte
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-tools"></i>
+            Reparos
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-shopping-cart"></i>
+            Carrinho
+        </a>
+    </nav>
+
+    <!-- Script Simples para Interação -->
+    <script>
+        let totalItens = 0;
+        function adicionarAoCarrinho() {
+            totalItens++;
+            alert("Produto adicionado ao carrinho!");
+            // Aqui você pode expandir a lógica para somar no ícone futuramente
+        }
+    </script>
+</body>
+</html>
